@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline DevTools Suite — SpecForge, EnvForge &amp; CronPulse</title>
+  <meta name="description" content="Zero-upload, 100% browser-local developer utilities and zero-dependency Node.js CLIs: SpecForge (JSON/cURL to schemas), EnvForge (.env to K8s/Terraform + secret audit), and CronPulse (cron explainer &amp; cloud schedule generator)." />
+  <link rel="canonical" href="https://ranxiang116-cmyk.github.io/" />
+  <style>
+    :root {
+      --bg: #0b0f17; --panel: #121826; --border: #253047;
+      --text: #e6edf7; --muted: #93a3be; --accent: #38bdf8; --ok: #34d399;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: var(--sans); color: var(--text); line-height: 1.55;
+      background: radial-gradient(circle at top center, rgba(56,189,248,0.1), transparent 45%), var(--bg);
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 20px; }
+    .pill {
+      display: inline-block; font-size: 0.78rem; padding: 4px 12px; border-radius: 999px;
+      border: 1px solid rgba(52,211,153,0.4); color: var(--ok); background: rgba(52,211,153,0.08);
+      font-weight: 600; margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 12px; font-size: 2.2rem; letter-spacing: -0.025em; }
+    .lead { margin: 0 0 36px; color: var(--muted); max-width: 720px; font-size: 1.05rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; transition: border-color .15s, transform .15s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card h2 { margin: 0 0 8px; font-size: 1.25rem; }
+    .card p { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .tag {
+      font-family: var(--mono); font-size: 0.74rem; padding: 3px 8px; border-radius: 6px;
+      background: rgba(56,189,248,0.1); color: #bae6fd; border: 1px solid rgba(56,189,248,0.22);
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.88rem;
+      text-decoration: none; border: 1px solid var(--border); color: var(--text);
+    }
+    .btn.pri { background: linear-gradient(135deg, #0284c7, #4f46e5); border-color: transparent; color: #fff; }
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="pill">100% Client-Side · Zero Telemetry · Zero Server Uploads</span>
+    <h1>Offline Developer Utilities &amp; Zero-Dependency CLIs</h1>
+    <p class="lead">Fast, privacy-first browser tools and MIT-licensed Node.js CLIs engineered for backend, DevOps, and full-stack workflows. Safe for production payloads, secrets, and schedules.</p>
+
+    <section class="cards">
+      <article class="card">
+        <div>
+          <h2>⚡ SpecForge</h2>
+          <p>Paste raw JSON or DevTools cURL commands to generate TypeScript interfaces, Zod schemas, Python Pydantic v2 models, Go structs, PostgreSQL DDL, JSON Schema, and mock payloads. Includes batch directory CLI.</p>
+          <div class="tags">
+            <span class="tag">JSON / cURL</span><span class="tag">TypeScript</span><span class="tag">Zod</span><span class="tag">Pydantic v2</span><span class="tag">Go</span><span class="tag">SQL</span>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn pri" href="https://ranxiang116-cmyk.github.io/specforge/">Open Web App →</a>
+          <a class="btn" href="https://github.com/ranxiang116-cmyk/specforge" target="_blank" rel="noopener">GitHub &amp; CLI</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>🔐 EnvForge</h2>
+          <p>Audit leaked credentials locally, diff staging vs production <code>.env</code> files with masked secrets, and export Kubernetes <code>Secret</code>/<code>ConfigMap</code>, Docker Compose, GitHub Actions, Terraform, and Zod env validators.</p>
+          <div class="tags">
+            <span class="tag">.env</span><span class="tag">K8s Secret</span><span class="tag">Secret Audit</span><span class="tag">Terraform</span><span class="tag">CI Gate</span>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn pri" href="https://ranxiang116-cmyk.github.io/envforge/">Open Web App →</a>
+          <a class="btn" href="https://github.com/ranxiang116-cmyk/envforge" target="_blank" rel="noopener">GitHub &amp; CLI</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>⏱️ CronPulse</h2>
+          <p>Validate 5-field POSIX cron &amp; <code>@presets</code>, preview next executions across global timezones, and export Kubernetes <code>CronJob</code>, GitHub Actions schedules, AWS EventBridge, and <code>systemd</code> timers.</p>
+          <div class="tags">
+            <span class="tag">Cron Parser</span><span class="tag">Timezones</span><span class="tag">K8s CronJob</span><span class="tag">AWS EventBridge</span><span class="tag">systemd</span>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn pri" href="https://ranxiang116-cmyk.github.io/cronpulse/">Open Web App →</a>
+          <a class="btn" href="https://github.com/ranxiang116-cmyk/cronpulse" target="_blank" rel="noopener">GitHub &amp; CLI</a>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      MIT Open Source · Every tool executes strictly in local JavaScript or via zero-dependency Node.js CLI.
+    </footer>
+  </main>
+</body>
+</html>
