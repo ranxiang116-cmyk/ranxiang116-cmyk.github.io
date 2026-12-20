@@ -4,28 +4,43 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Offline DevTools Suite — SpecForge, EnvForge, CronPulse, JWTGuard &amp; CertLens</title>
-  <meta name="description" content="Zero-upload, 100% browser-local developer utilities and zero-dependency Node.js CLIs: SpecForge (JSON/cURL to schemas), EnvForge (.env to K8s/Terraform + secret audit), and CronPulse (cron explainer &amp; cloud schedule generator)." />
+  <meta name="description" content="Free online, zero-upload, 100% browser-local developer utilities and zero-dependency Node.js CLIs: SpecForge, EnvForge, CronPulse, JWTGuard, and CertLens." />
   <link rel="canonical" href="https://ranxiang116-cmyk.github.io/" />
   <style>
     :root {
       --bg: #0b0f17; --panel: #121826; --border: #253047;
       --text: #e6edf7; --muted: #93a3be; --accent: #38bdf8; --ok: #34d399;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans", "Microsoft YaHei", Inter, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0; font-family: var(--sans); color: var(--text); line-height: 1.55;
-      background: radial-gradient(circle at top center, rgba(56,189,248,0.1), transparent 45%), var(--bg);
+      background: radial-gradient(circle at top center, rgba(56,189,248,0.12), transparent 45%), var(--bg);
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 20px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 20px 52px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 18px;
+    }
     .pill {
       display: inline-block; font-size: 0.78rem; padding: 4px 12px; border-radius: 999px;
-      border: 1px solid rgba(52,211,153,0.4); color: var(--ok); background: rgba(52,211,153,0.08);
-      font-weight: 600; margin-bottom: 14px;
+      border: 1px solid rgba(52,211,153,0.42); color: var(--ok); background: rgba(52,211,153,0.08);
+      font-weight: 600;
     }
-    h1 { margin: 0 0 12px; font-size: 2.2rem; letter-spacing: -0.025em; }
-    .lead { margin: 0 0 36px; color: var(--muted); max-width: 720px; font-size: 1.05rem; }
+    .lang-switch {
+      display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px;
+      background: rgba(18,24,38,0.9); border: 1px solid var(--border);
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted); font-size: 0.8rem; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px; cursor: pointer; font-family: var(--sans);
+      transition: background .15s, color .15s;
+    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active { background: rgba(56,189,248,0.2); color: #e0f2fe; }
+    h1 { margin: 0 0 12px; font-size: 2.15rem; letter-spacing: -0.025em; }
+    .lead { margin: 0 0 32px; color: var(--muted); max-width: 780px; font-size: 1.02rem; }
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
     .card {
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
@@ -45,102 +60,230 @@
       text-decoration: none; border: 1px solid var(--border); color: var(--text);
     }
     .btn.pri { background: linear-gradient(135deg, #0284c7, #4f46e5); border-color: transparent; color: #fff; }
+    .btn.cn { background: linear-gradient(135deg, #7c3aed, #db2777); border-color: transparent; color: #fff; }
+    .pro-banner {
+      margin: 26px 0 10px; padding: 20px 22px; border-radius: 14px;
+      border: 1px solid rgba(56,189,248,0.38);
+      background: linear-gradient(135deg, rgba(2,132,199,0.14), rgba(79,70,229,0.14));
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .pro-title { font-weight: 700; font-size: 1.05rem; color: #e6edf7; margin-bottom: 6px; }
+    .pro-desc { font-size: 0.88rem; color: #cbd5e1; max-width: 680px; }
+    .pro-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pro-btn {
+      display: inline-block; padding: 10px 16px; border-radius: 8px; font-weight: 700;
+      font-size: 0.88rem; text-decoration: none; color: #fff; white-space: nowrap;
+    }
+    .pro-btn.global { background: linear-gradient(135deg, #0284c7, #4f46e5); }
+    .pro-btn.cn { background: linear-gradient(135deg, #7c3aed, #db2777); }
     footer {
-      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      margin-top: 42px; padding-top: 20px; border-top: 1px solid var(--border);
       color: var(--muted); font-size: 0.85rem;
     }
+    footer a { color: #93c5fd; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <span class="pill">100% Client-Side · Zero Telemetry · Zero Server Uploads</span>
-    <h1>Offline Developer Utilities &amp; Zero-Dependency CLIs</h1>
-    <p class="lead">Fast, privacy-first browser tools and MIT-licensed Node.js CLIs engineered for backend, DevOps, and full-stack workflows. Safe for production payloads, secrets, and schedules.</p>
+    <div class="topbar">
+      <span class="pill" data-i18n="pill">100% Free Online Trial · Zero Uploads · Zero Telemetry</span>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn" data-lang="zh" type="button">简体中文</button>
+        <button class="lang-btn" data-lang="en" type="button">English</button>
+        <button class="lang-btn" data-lang="ja" type="button">日本語</button>
+      </div>
+    </div>
+
+    <h1 data-i18n="h1">Offline Developer Utilities &amp; Zero-Dependency CLIs</h1>
+    <p class="lead" data-i18n="lead">Fast, privacy-first browser tools (100% free online trial, no signup) and MIT-licensed Node.js CLIs engineered for backend, DevOps, and full-stack workflows.</p>
 
     <section class="cards">
       <article class="card">
         <div>
           <h2>⚡ SpecForge</h2>
-          <p>Paste raw JSON or DevTools cURL commands to generate TypeScript interfaces, Zod schemas, Python Pydantic v2 models, Go structs, PostgreSQL DDL, JSON Schema, and mock payloads. Includes batch directory CLI.</p>
+          <p data-i18n="specforge_desc">Paste raw JSON or DevTools cURL commands to generate TypeScript interfaces, Zod schemas, Python Pydantic v2 models, Go structs, PostgreSQL DDL, JSON Schema, and mock payloads. Includes batch directory CLI.</p>
           <div class="tags">
             <span class="tag">JSON / cURL</span><span class="tag">TypeScript</span><span class="tag">Zod</span><span class="tag">Pydantic v2</span><span class="tag">Go</span><span class="tag">SQL</span>
           </div>
         </div>
         <div class="actions">
-          <a class="btn pri" href="https://ranxiang116-cmyk.github.io/specforge/">Open Web App →</a>
-          <a class="btn" href="https://github.com/ranxiang116-cmyk/specforge" target="_blank" rel="noopener">GitHub &amp; CLI</a>
+          <a class="btn pri" href="https://ranxiang116-cmyk.github.io/specforge/" data-i18n="try_free">Try Free Online →</a>
+          <a class="btn" href="https://github.com/ranxiang116-cmyk/specforge" target="_blank" rel="noopener" data-i18n="github_cli">GitHub &amp; CLI</a>
         </div>
       </article>
 
       <article class="card">
         <div>
           <h2>🔐 EnvForge</h2>
-          <p>Audit leaked credentials locally, diff staging vs production <code>.env</code> files with masked secrets, and export Kubernetes <code>Secret</code>/<code>ConfigMap</code>, Docker Compose, GitHub Actions, Terraform, and Zod env validators.</p>
+          <p data-i18n="envforge_desc">Audit leaked credentials locally, diff staging vs production <code>.env</code> files with masked secrets, and export Kubernetes <code>Secret</code>/<code>ConfigMap</code>, Docker Compose, GitHub Actions, Terraform, and Zod env validators.</p>
           <div class="tags">
             <span class="tag">.env</span><span class="tag">K8s Secret</span><span class="tag">Secret Audit</span><span class="tag">Terraform</span><span class="tag">CI Gate</span>
           </div>
         </div>
         <div class="actions">
-          <a class="btn pri" href="https://ranxiang116-cmyk.github.io/envforge/">Open Web App →</a>
-          <a class="btn" href="https://github.com/ranxiang116-cmyk/envforge" target="_blank" rel="noopener">GitHub &amp; CLI</a>
+          <a class="btn pri" href="https://ranxiang116-cmyk.github.io/envforge/" data-i18n="try_free">Try Free Online →</a>
+          <a class="btn" href="https://github.com/ranxiang116-cmyk/envforge" target="_blank" rel="noopener" data-i18n="github_cli">GitHub &amp; CLI</a>
         </div>
       </article>
 
       <article class="card">
         <div>
           <h2>⏱️ CronPulse</h2>
-          <p>Validate 5-field POSIX cron &amp; <code>@presets</code>, preview next executions across global timezones, and export Kubernetes <code>CronJob</code>, GitHub Actions schedules, AWS EventBridge, and <code>systemd</code> timers.</p>
+          <p data-i18n="cronpulse_desc">Validate 5-field POSIX cron &amp; <code>@presets</code>, preview next executions across global timezones, and export Kubernetes <code>CronJob</code>, GitHub Actions schedules, AWS EventBridge, and <code>systemd</code> timers.</p>
           <div class="tags">
             <span class="tag">Cron Parser</span><span class="tag">Timezones</span><span class="tag">K8s CronJob</span><span class="tag">AWS EventBridge</span><span class="tag">systemd</span>
           </div>
         </div>
         <div class="actions">
-          <a class="btn pri" href="https://ranxiang116-cmyk.github.io/cronpulse/">Open Web App →</a>
-          <a class="btn" href="https://github.com/ranxiang116-cmyk/cronpulse" target="_blank" rel="noopener">GitHub &amp; CLI</a>
+          <a class="btn pri" href="https://ranxiang116-cmyk.github.io/cronpulse/" data-i18n="try_free">Try Free Online →</a>
+          <a class="btn" href="https://github.com/ranxiang116-cmyk/cronpulse" target="_blank" rel="noopener" data-i18n="github_cli">GitHub &amp; CLI</a>
         </div>
       </article>
 
       <article class="card">
         <div>
           <h2>🛡️ JWTGuard</h2>
-          <p>Decode production JWTs locally, detect <code>alg:none</code>, <code>jku</code>/<code>kid</code> injection, missing <code>exp</code> &amp; plaintext secrets, verify <code>HS256/384/512</code> via WebCrypto, and copy redacted payloads.</p>
+          <p data-i18n="jwtguard_desc">Decode production JWTs locally, detect <code>alg:none</code>, <code>jku</code>/<code>kid</code> injection, missing <code>exp</code> &amp; plaintext secrets, verify <code>HS256/384/512</code> via WebCrypto, and copy redacted payloads.</p>
           <div class="tags">
             <span class="tag">JWT Decoder</span><span class="tag">WebCrypto</span><span class="tag">Security Audit</span><span class="tag">PII Redact</span><span class="tag">CLI</span>
           </div>
         </div>
         <div class="actions">
-          <a class="btn pri" href="https://ranxiang116-cmyk.github.io/jwtguard/">Open Web App →</a>
-          <a class="btn" href="https://github.com/ranxiang116-cmyk/jwtguard" target="_blank" rel="noopener">GitHub &amp; CLI</a>
+          <a class="btn pri" href="https://ranxiang116-cmyk.github.io/jwtguard/" data-i18n="try_free">Try Free Online →</a>
+          <a class="btn" href="https://github.com/ranxiang116-cmyk/jwtguard" target="_blank" rel="noopener" data-i18n="github_cli">GitHub &amp; CLI</a>
         </div>
       </article>
 
       <article class="card">
         <div>
           <h2>🔍 CertLens</h2>
-          <p>Inspect X.509 SSL/TLS PEM certificates, fullchains, and CSRs strictly offline. Check SANs, expiry countdowns, chain order, weak signatures, and verify private key modulus match locally via WebCrypto.</p>
+          <p data-i18n="certlens_desc">Inspect X.509 SSL/TLS PEM certificates, fullchains, and CSRs strictly offline. Check SANs, expiry countdowns, chain order, weak signatures, and verify private key modulus match locally via WebCrypto.</p>
           <div class="tags">
             <span class="tag">X.509 / PEM</span><span class="tag">CSR</span><span class="tag">Chain Order</span><span class="tag">Key Match</span><span class="tag">CI CLI</span>
           </div>
         </div>
         <div class="actions">
-          <a class="btn pri" href="https://ranxiang116-cmyk.github.io/certlens/">Open Web App →</a>
-          <a class="btn" href="https://github.com/ranxiang116-cmyk/certlens" target="_blank" rel="noopener">GitHub &amp; CLI</a>
+          <a class="btn pri" href="https://ranxiang116-cmyk.github.io/certlens/" data-i18n="try_free">Try Free Online →</a>
+          <a class="btn" href="https://github.com/ranxiang116-cmyk/certlens" target="_blank" rel="noopener" data-i18n="github_cli">GitHub &amp; CLI</a>
         </div>
       </article>
     </section>
 
-    
-    <section id="devforge-pro-banner" style="margin:24px 0 8px;padding:16px 18px;border-radius:12px;border:1px solid rgba(56,189,248,0.38);background:linear-gradient(135deg,rgba(2,132,199,0.14),rgba(79,70,229,0.14));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
-      <div style="max-width:740px;">
-        <div style="font-weight:700;font-size:1rem;color:#e6edf7;margin-bottom:4px;">⚡ Upgrade to DevForge Pro CLI — Offline CI/CD Guardrails ($9 one-time)</div>
-        <div style="font-size:0.86rem;color:#cbd5e1;">Scan entire repositories locally for leaked <code>.env</code> secrets, expiring/weak X.509 certs &amp; hardcoded JWTs. Includes <code>.devforgerc.json</code> team rules, CI exit-code gates &amp; GitHub Code Scanning SARIF 2.1.0 export. Zero dependencies, zero telemetry.</div>
+    <section id="devforge-pro-banner" class="pro-banner">
+      <div>
+        <div class="pro-title" data-i18n="pro_title">⚡ DevForge Pro CLI — Offline CI/CD Guardrails (One-Time Purchase)</div>
+        <div class="pro-desc" data-i18n="pro_desc">Free web tools cover single-file checks anytime. Upgrade for cross-repo batch scanning of leaked <code>.env</code> secrets, expiring/weak X.509 certs &amp; hardcoded JWTs, <code>.devforgerc.json</code> rules, CI exit-code gates &amp; SARIF 2.1.0 export. Zero dependencies, zero telemetry.</div>
       </div>
-      <a href="https://buy.polar.sh/polar_cl_BYHZDe7jsrqsuBCiXvemobTD6KFs9KTEhUoE50poThn" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;border-radius:8px;font-weight:700;font-size:0.88rem;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0284c7,#4f46e5);white-space:nowrap;">Get Pro CLI ($9) →</a>
+      <div class="pro-actions">
+        <a class="pro-btn global" href="https://buy.polar.sh/polar_cl_BYHZDe7jsrqsuBCiXvemobTD6KFs9KTEhUoE50poThn" target="_blank" rel="noopener" data-i18n="btn_global">Global · Polar ($9 one-time) →</a>
+        <a class="pro-btn cn" href="https://ifdian.net/a/devforge" target="_blank" rel="noopener" data-i18n="btn_cn">CN · Afdian Early Bird (¥9.9) →</a>
+      </div>
     </section>
 
     <footer>
-      MIT Open Source · Every tool executes strictly in local JavaScript or via zero-dependency Node.js CLI.
+      <span data-i18n="footer">MIT Open Source · Every tool executes strictly in local JavaScript or via zero-dependency Node.js CLI.</span>
+      · <a href="https://ifdian.net/a/devforge" target="_blank" rel="noopener" data-i18n="footer_cn">爱发电主页 (ifdian.net/a/devforge)</a>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      const I18N = {
+        en: {
+          title: "Offline DevTools Suite — SpecForge, EnvForge, CronPulse, JWTGuard & CertLens",
+          pill: "100% Free Online Trial · Zero Uploads · Zero Telemetry",
+          h1: "Offline Developer Utilities & Zero-Dependency CLIs",
+          lead: "Fast, privacy-first browser tools (100% free online trial, no signup) and MIT-licensed Node.js CLIs engineered for backend, DevOps, and full-stack workflows.",
+          specforge_desc: "Paste raw JSON or DevTools cURL commands to generate TypeScript interfaces, Zod schemas, Python Pydantic v2 models, Go structs, PostgreSQL DDL, JSON Schema, and mock payloads. Includes batch directory CLI.",
+          envforge_desc: "Audit leaked credentials locally, diff staging vs production <code>.env</code> files with masked secrets, and export Kubernetes <code>Secret</code>/<code>ConfigMap</code>, Docker Compose, GitHub Actions, Terraform, and Zod env validators.",
+          cronpulse_desc: "Validate 5-field POSIX cron &amp; <code>@presets</code>, preview next executions across global timezones, and export Kubernetes <code>CronJob</code>, GitHub Actions schedules, AWS EventBridge, and <code>systemd</code> timers.",
+          jwtguard_desc: "Decode production JWTs locally, detect <code>alg:none</code>, <code>jku</code>/<code>kid</code> injection, missing <code>exp</code> &amp; plaintext secrets, verify <code>HS256/384/512</code> via WebCrypto, and copy redacted payloads.",
+          certlens_desc: "Inspect X.509 SSL/TLS PEM certificates, fullchains, and CSRs strictly offline. Check SANs, expiry countdowns, chain order, weak signatures, and verify private key modulus match locally via WebCrypto.",
+          try_free: "Try Free Online →",
+          github_cli: "GitHub & CLI",
+          pro_title: "⚡ DevForge Pro CLI — Offline CI/CD Guardrails (One-Time Purchase)",
+          pro_desc: "Free web tools cover single-file checks anytime. Upgrade for cross-repo batch scanning of leaked <code>.env</code> secrets, expiring/weak X.509 certs &amp; hardcoded JWTs, <code>.devforgerc.json</code> rules, CI exit-code gates &amp; SARIF 2.1.0 export. Zero dependencies, zero telemetry.",
+          btn_global: "Global · Polar ($9 one-time) →",
+          btn_cn: "CN · Afdian Early Bird (¥9.9) →",
+          footer: "MIT Open Source · Every tool executes strictly in local JavaScript or via zero-dependency Node.js CLI.",
+          footer_cn: "Afdian Creator Page"
+        },
+        zh: {
+          title: "离线开发者工具箱 — SpecForge、EnvForge、CronPulse、JWTGuard 与 CertLens",
+          pill: "100% 免费在线试用 · 零数据上传 · 零遥测",
+          h1: "纯本地离线开发者工具箱 & 零依赖 CLI",
+          lead: "无需注册、打开即用的免费在线工具（所有解析均在浏览器本地完成），并配套 MIT 开源零依赖 Node.js 命令行工具，适合后端、运维与全栈日常排障。",
+          specforge_desc: "粘贴 JSON 或浏览器 cURL 命令，一键生成 TypeScript 类型、Zod Schema、Python Pydantic v2、Go 结构体、PostgreSQL 建表 DDL 与 JSON Schema，附带目录批处理 CLI。",
+          envforge_desc: "纯本地扫描 <code>.env</code> 泄露风险、脱敏对比测试/生产环境差异，一键导出 Kubernetes <code>Secret</code>/<code>ConfigMap</code>、Docker Compose、GitHub Actions、Terraform 与 Zod 校验代码。",
+          cronpulse_desc: "校验 5 段式 POSIX Cron 与 <code>@presets</code>，按全球多时区预览未来执行时间，一键生成 K8s <code>CronJob</code>、GitHub Actions、AWS EventBridge 与 <code>systemd</code> 定时器配置。",
+          jwtguard_desc: "本地解码生产 JWT，自动排查 <code>alg:none</code>、<code>jku</code>/<code>kid</code> 注入、缺失 <code>exp</code> 与明文敏感字段，支持 WebCrypto 离线验签 <code>HS256/384/512</code> 与一键脱敏复制。",
+          certlens_desc: "离线解析 X.509 SSL/TLS PEM 证书、证书链与 CSR 请求。自动检查 SAN、过期倒计时、链顺序与弱签名算法，并通过本地 WebCrypto 核验私钥模数是否匹配。",
+          try_free: "免费在线试用 →",
+          github_cli: "GitHub 与源码",
+          pro_title: "⚡ DevForge Pro CLI — 离线 CI/CD 安全门禁（早鸟低价体验）",
+          pro_desc: "网页版永久免费试用单文件检测。升级 Pro CLI 解锁跨仓库批量扫描（<code>.env</code> 泄露密钥、弱/过期证书与硬编码 JWT）、<code>.devforgerc.json</code> 团队规则、CI 退出码拦截及 SARIF 2.1.0 报告导出。零依赖、零上传。",
+          btn_global: "海外版 · Polar ($9 买断) →",
+          btn_cn: "国内早鸟 · 爱发电 ¥9.9 →",
+          footer: "MIT 开源项目 · 所有工具均在浏览器本地 JavaScript 或零依赖 Node.js CLI 中运行。",
+          footer_cn: "爱发电主页 (ifdian.net/a/devforge)"
+        },
+        ja: {
+          title: "オフライン開発ツール集 — SpecForge, EnvForge, CronPulse, JWTGuard & CertLens",
+          pill: "100% 無料オンライン試用 · アップロード不要 · テレメトリなし",
+          h1: "オフライン開発者ツール & 依存ゼロ CLI",
+          lead: "登録不要・ブラウザ完結で安全に無料試用できる開発ユーティリティと、MIT ライセンスのゼロ依存 Node.js CLI。バックエンド・DevOps・フルスタック向け。",
+          specforge_desc: "JSON や cURL から TypeScript 型、Zod、Pydantic v2、Go 構造体、PostgreSQL DDL、JSON Schema を即座に生成。一括処理 CLI 付き。",
+          envforge_desc: "ローカルで <code>.env</code> の機密漏えいを監査し、マスク付き差分比較や K8s <code>Secret</code>/<code>ConfigMap</code>、Terraform、GitHub Actions、Zod への変換に対応。",
+          cronpulse_desc: "5 フィールド Cron や <code>@presets</code> を検証し、複数タイムゾーンで次回実行時刻を表示。K8s <code>CronJob</code>・AWS EventBridge・<code>systemd</code> 形式で出力可能。",
+          jwtguard_desc: "本番 JWT をオフラインでデコードし、<code>alg:none</code> や <code>jku</code>/<code>kid</code>、期限切れ、平文機密を検出。WebCrypto 署名検証と PII マスクに対応。",
+          certlens_desc: "X.509 SSL/TLS 証明書・フルチェーン・CSR を完全オフラインで解析。SAN・有効期限・チェーン順序・弱い署名・秘密鍵の一致をローカルで検証します。",
+          try_free: "無料で試す →",
+          github_cli: "GitHub & CLI",
+          pro_title: "⚡ DevForge Pro CLI — オフライン CI/CD ガードレール",
+          pro_desc: "Web 版は単一ファイル検証を永久無料でお試し可能。Pro 版はリポジトリ横断の <code>.env</code>・証明書・JWT 一括スキャン、<code>.devforgerc.json</code>、CI ブロック、SARIF 2.1.0 出力に対応。",
+          btn_global: "海外版 · Polar ($9 買い切り) →",
+          btn_cn: "中国国内先行 · 爱发电 ¥9.9 →",
+          footer: "MIT オープンソース · すべてのツールはローカル JS または依存ゼロ Node.js CLI で動作します。",
+          footer_cn: "爱发电ページ"
+        }
+      };
+
+      const HTML_KEYS = new Set(["specforge_desc", "envforge_desc", "cronpulse_desc", "jwtguard_desc", "certlens_desc", "pro_desc"]);
+
+      function detectLang() {
+        try {
+          const saved = localStorage.getItem("devforge_lang");
+          if (saved && I18N[saved]) return saved;
+        } catch {}
+        const nav = (navigator.language || "en").toLowerCase();
+        if (nav.startsWith("zh")) return "zh";
+        if (nav.startsWith("ja")) return "ja";
+        return "en";
+      }
+
+      function applyLang(lang) {
+        const dict = I18N[lang] || I18N.en;
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+        document.title = dict.title;
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (!dict[key]) return;
+          if (HTML_KEYS.has(key)) el.innerHTML = dict[key];
+          else el.textContent = dict[key];
+        });
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
+        try { localStorage.setItem("devforge_lang", lang); } catch {}
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang")));
+      });
+
+      applyLang(detectLang());
+    })();
+  </script>
 </body>
 </html>
